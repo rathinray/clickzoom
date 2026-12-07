@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ClickZoom",
+  "version": "1.0.0",
+  "description": "Record your tab with automatic zoom on every click. Zoom is applied live, so the video is ready the moment you stop.",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabCapture", "activeTab", "scripting", "offscreen", "downloads", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ClickZoom",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
